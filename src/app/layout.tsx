@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Web3Provider } from "@/components/Web3Provider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -11,7 +12,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="dark h-full antialiased">
       <body className="flex min-h-full flex-col bg-[#07090f] text-zinc-100 selection:bg-sky-500/30 selection:text-sky-200">
-        {children}
+        <Web3Provider>{children}</Web3Provider>
       </body>
     </html>
   );
