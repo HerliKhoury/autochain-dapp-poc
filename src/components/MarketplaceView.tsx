@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Blocks, CarFront, ShieldCheck } from "lucide-react";
+import { PurchaseModal } from "@/components/PurchaseModal";
 import { VehicleCard } from "@/components/VehicleCard";
 import { VehicleDetailDrawer } from "@/components/VehicleDetailDrawer";
 import { VehicleFilters } from "@/components/VehicleFilters";
@@ -22,6 +23,7 @@ const INITIAL_FILTERS: VehicleFilterState = {
 export function MarketplaceView() {
   const [filters, setFilters] = useState<VehicleFilterState>(INITIAL_FILTERS);
   const [inspectedVehicle, setInspectedVehicle] = useState<Vehicle | null>(null);
+  const [purchasingVehicle, setPurchasingVehicle] = useState<Vehicle | null>(null);
 
   const filteredVehicles = useMemo(
     () => filterVehicles(VEHICLES, filters),
@@ -110,7 +112,7 @@ export function MarketplaceView() {
               key={vehicle.id}
               vehicle={vehicle}
               onInspect={setInspectedVehicle}
-              onPurchase={setInspectedVehicle}
+              onPurchase={setPurchasingVehicle}
             />
           ))}
         </section>
@@ -119,7 +121,15 @@ export function MarketplaceView() {
       <VehicleDetailDrawer
         vehicle={inspectedVehicle}
         onClose={() => setInspectedVehicle(null)}
-        onReserveOrBuy={(vehicle) => setInspectedVehicle(vehicle)}
+        onReserveOrBuy={(vehicle) => {
+          setInspectedVehicle(null);
+          setPurchasingVehicle(vehicle);
+        }}
+      />
+
+      <PurchaseModal
+        vehicle={purchasingVehicle}
+        onClose={() => setPurchasingVehicle(null)}
       />
     </main>
   );
